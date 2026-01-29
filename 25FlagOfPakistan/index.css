@@ -1,0 +1,101 @@
+:root {
+  /* Core colours and sizing variables for the flag */
+  --white: #fff;
+  --kaitoke-green: #00401a;
+  --flag-height: 200px; /* Increased for better visibility */
+  --flag-width: calc(var(--flag-height) * 3 / 2);
+  
+  /* Green area is three-quarters of the flag width */
+  --green-width: calc(var(--flag-width) * 3 / 4);
+  
+  /* Official crescent and star proportions */
+  --outer-radius: calc(var(--flag-height) * 3 / 10);
+  --inner-radius: calc(var(--flag-height) * 11 / 40);
+  --star-size: calc(var(--flag-height) * 1 / 10);
+  
+  /* Angle used to tilt the star */
+  --diagonal-angle: calc(atan(2 / 2.25));
+}
+
+html, body {
+  /* Reset margins and centre the flag on a dark background */
+  margin: 0;
+  padding: 0;
+  background: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 100vh;
+}
+
+.flag-pakistan {
+  /* Main flag area with green background */
+  height: var(--flag-height);
+  width: var(--flag-width);
+  position: relative;
+  background-color: var(--kaitoke-green);
+  overflow: hidden;
+}
+
+/* White stripe on the left side */
+.flag-pakistan:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 100%;
+  background-color: var(--white);
+}
+
+/* Crescent shape */
+.crescent {
+  position: absolute;
+  top: 50%;
+  left: 62.5%;
+  width: calc(var(--outer-radius) * 2);
+  height: calc(var(--outer-radius) * 2);
+  background-color: var(--white);
+  border-radius: 50%;
+  transform: translate(-50%, -52%);
+}
+
+/* The 'bite' / inner cut-out to form the crescent */
+.crescent::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--inner-radius) * 2);
+  height: calc(var(--inner-radius) * 2);
+  background-color: var(--kaitoke-green);
+  border-radius: 50%;
+  top: -10%; 
+  left: 14%; 
+}
+
+/* Five-pointed star */
+.star {
+  position: absolute;
+  background-color: var(--white);
+  width: calc(var(--star-size) * 2);
+  height: calc(var(--star-size) * 2);
+  top: 24%;
+  left: 64%;
+  
+  /* Star shape defined with clip-path */
+  clip-path: polygon(
+    50%  0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+     2% 35%,
+    39% 35%
+  );
+  
+  /* Tilted to align with diagonal */
+  transform: rotate(var(--diagonal-angle));
+}

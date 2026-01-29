@@ -1,0 +1,59 @@
+html, body {
+  /* Remove default spacing around the page */
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colours used for the progress bar states */
+  --progressbar-bg: lightgrey;
+  --start: red;
+  --middle: blue;
+  --finish: green;
+}
+
+.container {
+  /* Restrict width and centre the bar with margins */
+  width: 80%;
+  margin: 3em auto;
+}
+
+.progress-bar {
+  /* Outer track styling */
+  height: 1.5em;
+  border-radius: 20px;
+  background: var(--progressbar-bg);
+}
+
+.progress-status {
+  /* Initial width and colour of the moving bar */
+  width: 10%;
+  background: var(--start);
+  /* 6 second linear (no ease-in-out) animation, looping infinitely */
+  animation: 6s linear showprogress infinite;
+  
+  /* DEBUG */
+  /* width: 25%; */
+  /* background: purple; */
+}
+
+@keyframes showprogress {
+  /* Midway point: bar half-filled and coloured blue */
+  50% {
+    width: 50%;
+    background: var(--middle);
+  }
+  
+  /* Finish the effect at 75% with full width and green colour */
+  /* Side-effect: Variable speed - but probably okay in a progress bar */
+  75% {
+    width: 100%;
+    background: var(--finish);
+  }
+  
+  /* Pause at the end with bar fully filled */
+  100% {
+    width: 100%;
+    background: var(--finish);
+  }
+}

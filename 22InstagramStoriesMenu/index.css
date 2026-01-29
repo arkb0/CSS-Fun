@@ -1,0 +1,95 @@
+html, body {
+  /* Reset spacing and apply global font and colours */
+  margin: 0;
+  padding: 0;
+  background: var(--bg-main);
+  color: var(--font-colour);
+  font-family: var(--font);
+}
+
+:root {
+  /* Variables for fonts, colours, gradients, and sizing */
+  --font: 'Karla', sans-serif;
+  --font-colour: #fff;
+  --grad1: #feda75;
+  --grad2: #fa7e1e;
+  --grad3: #d62976;
+  --grad4: #962fbf;
+  --grad5: #4f5bd5;
+  --viewed: grey;
+  --bg-main: #000;
+  --bg-live: red;
+  --img-radius: 60px;
+}
+
+.stories-menu {
+  /* Horizontal flex layout for story items */
+  padding-left: 0;
+  list-style-type: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  /* Restrict width for small screens */
+  max-width: 320px; /* The smallest typical screen size */
+  margin: 2em auto;
+}
+
+.story {
+  /* Stack image and name vertically */
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  /* Needed for positioning the 'LIVE' label */
+  position: relative;
+  
+  /* DEBUG */
+  /* background: purple; */
+}
+
+.img-wrapper {
+  /* Circular wrapper around profile image */
+  height: var(--img-radius);
+  width: var(--img-radius);
+  padding: 4px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+}
+
+.img {
+  /* Profile image styled as a circle with border */
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid black;
+}
+
+/* New stories get a colourful gradient border */
+.new > .img-wrapper {
+  background: linear-gradient(to top right, var(--grad1), var(--grad2), var(--grad3), var(--grad4), var(--grad5));
+}
+
+/* Viewed stories show a plain grey border */
+.viewed > .img-wrapper {
+  background: var(--viewed);
+}
+
+/* Add a pseudo-element to display 'LIVE' text */
+.live:after {
+  content: 'LIVE';
+  font-size: .5em;
+  font-weight: bold;
+  background: var(--bg-live);
+  border: 2px solid black;
+  border-radius: 2px;
+  width: 20px;
+  padding: 2px 4px;
+  position: absolute;
+  top: 50%;
+  /* This trinity = centring an absolutely-positioned item */
+  margin: auto;
+  left: 0;
+  right: 0;
+}

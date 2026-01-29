@@ -1,0 +1,41 @@
+html, body {
+  /* Reset default spacing */
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Variables for spinner colours and size */
+  --spinner: #f3f3f3;
+  --spinner-active: purple;
+  --spinner-radius: 100px;
+}
+
+/* I solemnly swear this is more fun to build than to watch. */
+
+.container {
+  /* Full viewport height, flexbox used to centre loader */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader {
+  /* Circular spinner with coloured top border */
+  width: var(--spinner-radius);
+  height: var(--spinner-radius);
+  border: 1em solid var(--spinner);
+  border-radius: 50%;
+  border-top: 1em solid var(--spinner-active);
+  
+  /* Continuous rotation animation */
+  animation: spin 1.5s infinite linear;
+}
+
+@keyframes spin {
+  /* Rotate full circle */
+  100% {
+    transform: rotate(360deg);
+  }
+}

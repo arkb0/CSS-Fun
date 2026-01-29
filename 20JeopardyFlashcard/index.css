@@ -1,0 +1,67 @@
+html, body {
+  /* Reset spacing and centre the card horizontally */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-main)
+}
+
+:root {
+  /* Variables for font and colours */
+  --font-main: 'Noto Sans', sans-serif;
+  --jeopardy-blue: #060ce9;
+  --font-colour-main: #fff;
+}
+
+.card {
+  /* Card dimensions and styling */
+  height: 200px;
+  width: 350px;
+  background: var(--jeopardy-blue);
+  color: var(--font-colour-main);
+  padding: 2em;
+  margin: 2em;
+  border-radius: 10px;
+  
+  /* Centre content inside card */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  
+  /* Uppercase text for consistency */
+  text-transform: uppercase;
+  
+  /* Smooth transition for hover effect */
+  transition: all 0.6s ease-in-out;
+  
+  /* Enable 3D transforms for child elements */
+  transform-style: preserve-3d;
+}
+
+.card:hover {
+  /* Flip the card on hover */
+  transform: rotateY(180deg);
+}
+
+.card-back {
+  /* Hide the back by default */
+  display: none;
+}
+
+.card:hover .card-front {
+  /* Hide the front when hovered */
+  display: none;
+}
+
+.card:hover .card-back {
+  /* Show the back when hovered */
+  display: block;
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  /* Prevent the reverse side from showing during rotation */
+  backface-visibility: hidden;
+}
