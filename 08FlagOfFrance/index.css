@@ -1,0 +1,61 @@
+html, body {
+  /* Reset spacing and apply black background for contrast */
+  margin: 0;
+  padding: 0;
+  background: #000;
+}
+
+:root {
+  /* Variables for flag colours and sizing */
+  --red: #ed2938;
+  --white: #fff;
+  --blue: #002495;
+  --flag-height: 150px;
+}
+
+/* French flag: 2:3 aspect ratio */
+.flag-france {
+  height: var(--flag-height);
+  width: calc(var(--flag-height) * 3 / 2);
+  margin: 2em auto;
+  
+  /* Grid layout: three equal vertical columns */
+  display: grid;
+  /* Each nested div is a column of equal width (1 fraction (fr) each) */
+  grid-template-columns: repeat(3, 1fr);
+  
+  /* Alternative: Flex */
+  /* display: flex; */
+  
+  /* DEBUG */
+  /* background-color: white; */
+}
+
+/* Alternative: Flex */
+/*
+.stripe {
+  flex-grow: 1; /* Take up 1 portion of the available space in the container. */
+  
+  /* DEBUG */
+  /*
+  background: pink;
+  margin: 1px;
+  */
+/*
+}
+*/
+
+/* Left stripe colour */
+.blue {
+  background: var(--blue);
+}
+
+/* Middle stripe colour */
+.white {
+  background: var(--white);
+}
+
+/* Right stripe colour */
+.red {
+  background: var(--red);
+}

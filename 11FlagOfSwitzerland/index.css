@@ -1,0 +1,65 @@
+html, body {
+  /* Reset spacing and apply dark background for contrast */
+  margin: 0;
+  padding: 0;
+  background: #222;
+}
+
+:root {
+  /* Variables for flag colours and size */
+  --white: #fff;
+  --red: #ff0002;
+  --flag-hw: 200px;
+}
+
+/* Swiss flag: 1:1 aspect ratio */
+.flag-swiss {
+  height: var(--flag-hw);
+  width: var(--flag-hw);
+  
+  /* Red square background */
+  background: var(--red);
+  margin: 30px auto;
+
+  /* Centre the cross bars */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  
+  /* DEBUG */
+  /* background-color: blue; */
+}
+
+/* Pro gamer move: Define the height and width together, then rotate one rectangle. */
+.cross {
+  /* Dimensions of each bar of the cross */
+  height: calc(var(--flag-hw) * 3 / 16);
+  width: calc(var(--flag-hw) * 5 / 8);
+  background: var(--white);
+}
+
+.cross2 {
+  /* Rotate second bar to form vertical part of the cross */
+  transform: rotate(90deg);
+  position: absolute;
+}
+
+/* The longer side of each cross is 5/8 the flag's side */
+/* The shorter side of each cross is 3/16 the flag's side */
+
+/* Easy solution: Define each bar separately. */
+/*
+.cross1 {
+  height: calc(var(--flag-hw) * 3/16);
+  width: calc(var(--flag-hw) * 5/8);
+  background: var(--white);
+}
+
+.cross2 {
+  height: calc(var(--flag-hw) * 5/8);
+  width: calc(var(--flag-hw) * 3/16);
+  background: var(--white);
+  position: absolute;
+}
+*/

@@ -1,0 +1,57 @@
+html, body {
+  /* Reset spacing and apply chosen font */
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans', sans-serif;
+}
+
+:root {
+  /* Variable for background colour of animated word */
+  --bg-word: #5134ff;
+}
+
+.container {
+  /* Full viewport height, centre content */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h1:after {
+  /* Pseudo-element displays animated word after "I love" */
+  content: '';
+  
+  background: var(--bg-word);
+  padding: 10px;
+  color: white;
+  border-radius: 4px;
+  margin-left: 4px;
+  
+  /* Endless 6s animation */
+  animation: 6s swap infinite;
+}
+
+@keyframes swap {
+  /* Cycle through different words */
+  0% {
+    content: 'music';
+  }
+  
+  25% {
+    content: 'cats';
+  }
+  
+  50% {
+    content: 'coding';
+  }
+  
+  75% {
+    content: 'books';
+  }
+  
+  /* We can't pause on the last frame for a few seconds, so first = last */
+  100% {
+    content: 'music';
+  }
+}

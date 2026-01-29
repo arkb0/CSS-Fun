@@ -1,0 +1,45 @@
+html, body {
+  /* Reset spacing */
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Variables for circle colours */
+  --colour-light: lightgrey;
+  --colour-dark: darkgrey;
+}
+
+.container {
+  /* Full viewport height, centre circles horizontally and vertically */
+  display: flex;
+  height: 100vh; /* 100% of the viewport height */
+  justify-content: center; /* Centre horizontally */
+  align-items: center; /* Centre vertically */
+}
+
+.circle {
+  /* Base circle styling */
+  height: 1.5em;
+  width: 1.5em;
+  background: #000;
+  margin: .5em;
+  border-radius: 50%;
+  
+  /* The animation pulse lasts 1s, looping infinitely, alternating (playing backwards and forwards) */
+  animation: pulse infinite alternate 1s;
+}
+
+@keyframes pulse {
+  /* Smaller, darker circles */
+  from {
+    background: var(--colour-dark);
+  }
+  
+  /* Larger, lighter circles */
+  to {
+    background: var(--colour-light);
+    height: 1.6em;
+    width: 1.6em;
+  }
+}

@@ -1,0 +1,61 @@
+html, body {
+  /* Reset spacing */
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Variables for border colours */
+  --search-border: #bbb;
+  --search-focus-border: #3a71ca;
+}
+
+.hide {
+  /* From w3.org */
+  /* Hide the label visually, but keep it accessible via screen readers */
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+/* Responsive container for search bar */
+.container {
+  padding: 2em;
+  width: 80%;
+  margin: auto;
+  min-width: 320px; /* Roughly the size of the smallest screen width */
+  
+  /* Debug */
+  /* background: purple; */
+}
+
+.search-bar {
+  /* Default state: narrow search bar */
+  width: 30%; /* When unfocused: 30% of the container */
+  line-height: 2;
+  border-radius: 4px;
+  border: 1px solid var(--search-border);
+  transition: all .3s; /* Smooth transition for all changes in .3s */
+}
+
+.search-bar:focus {
+  /* Expanded state on focus */
+  width: 100%; /* Expand to 100% of the container */
+  border-color: var(--search-focus-border);
+}
+
+/* Placeholder styling */
+.search-bar::placeholder {
+  font-weight: 200;
+  transition: all .15s; /* Smooth transition for all changes in .15s */
+}
+
+.search-bar:focus::placeholder {
+  /* Hide placeholder text when focused */
+  color: transparent;
+}

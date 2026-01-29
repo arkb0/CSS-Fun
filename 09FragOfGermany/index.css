@@ -1,0 +1,61 @@
+html, body {
+  /* Reset spacing and apply neutral background for contrast */
+  margin: 0;
+  padding: 0;
+  background: #777;
+}
+
+:root {
+  /* Variables for flag colours and sizing */
+  --black: #000000;
+  --red: #de0002;
+  --yellow: #ffce00;
+  --flag-height: 150px;
+}
+
+/* German flag: 3:5 aspect ratio */
+.flag-germany {
+  height: var(--flag-height);
+  width: calc(var(--flag-height) * 5 / 3);
+  margin: 30px auto;
+  
+  /* Grid layout: three equal rows for stripes */
+  display: grid;
+  
+  /* We can be explicit but don't need to: */
+  /* The default is a one-column grid with rows of equal fractions. */
+  /* Each nested div is a row of equal width (1 fraction (fr) each) */
+  /* grid-template-rows: repeat(3, 1fr); */
+  
+  /* DEBUG */
+  /* background-color: white; */
+  
+  /* Alternative: Flex */
+  /*
+  display: flex;
+  flex-direction: column;
+  */
+}
+
+/* Alternative: Flex */
+/*
+.stripe {
+  flex-grow: 1; /* Take up 1 portion of the available space in the container. */
+/*
+}
+*/
+
+/* Top stripe colour */
+.black {
+  background: var(--black);
+}
+
+/* Middle stripe colour */
+.red {
+  background: var(--red);
+}
+
+/* Bottom stripe colour */
+.yellow {
+  background: var(--yellow);
+}

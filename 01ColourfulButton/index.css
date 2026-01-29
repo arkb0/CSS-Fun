@@ -1,0 +1,80 @@
+html, body {
+  /* Reset spacing and apply background + font */
+  margin: 0;
+  padding: 0;
+  background-color: var(--body-bg);
+  font-family: var(--font-family);
+}
+
+:root {
+  /* Variables for font, colours, and gradients */
+  /* --font-family: 'Karla', sans-serif; */
+  --font-family: 'Noto Nastaliq Urdu', serif;
+  --body-bg: #1E1F25;
+  --btn-bg: #000;
+  --btn-colour: #cbcbcb;
+  --btn-colour-hover: #fff;
+  --grad-colour1: #eeaf61;
+  --grad-colour2: #fb9062;
+  --grad-colour3: #ee5d6c;
+  --grad-colour4: #ce4993;
+  --grad-colour5: #6a0d83;
+}
+
+.container {
+  /* Centre the container both horizontally and vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Needs setting the height */
+  height: 100vh; /* 100% of the viewport height */
+}
+
+.button-border {
+  /* Gradient border effect */
+  background: linear-gradient(
+    115deg,
+    var(--grad-colour1),
+    var(--grad-colour2),
+    var(--grad-colour3),
+    var(--grad-colour4),
+    var(--grad-colour5)
+  );
+  padding: 2px; /* Thin border thickness */
+}
+
+.button {
+  /* Inner button styling */
+  border: none; /* No default border */
+  background: var(--btn-bg);
+  color: var(--btn-colour);
+  padding: 1em 1.5em;
+  font-family: inherit;
+  letter-spacing: .1em;
+  
+  padding-top: .5em;
+  
+  /* Alternative gradient border option (commented out) */
+  /*
+  border-image: linear-gradient(115deg, var(--grad-colour1), var(--grad-colour2), var(--grad-colour3), var(--grad-colour4), var(--grad-colour5));
+  border-image-slice: 1;
+  */
+}
+
+.button-border:hover {
+  /* Rotate gradient direction on hover */
+  background: linear-gradient(
+    230deg,
+    var(--grad-colour1),
+    var(--grad-colour2),
+    var(--grad-colour3),
+    var(--grad-colour4),
+    var(--grad-colour5)
+  );
+}
+
+.button-border:hover .button {
+  /* Button hover effect: brighter text + subtle size increase */
+  color: var(--btn-colour-hover);
+  padding: 1.1em 1.6em;
+  padding-top: .5em;
+}

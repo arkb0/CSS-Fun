@@ -1,0 +1,48 @@
+html, body {
+  /* Reset spacing */
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  /* Full viewport height, centre squares horizontally and vertically */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.square {
+  /* Base square styling */
+  height: 1.5em;
+  width: 1.5em;
+  background: black;
+  margin: .5em;
+  
+  /* The animation runs for 1.5s, infinitely looping */
+  animation: rotate infinite 1.5s;
+}
+
+/* Override base background colour for each square */
+.square1 {
+  background: red;
+}
+
+.square2 {
+  background: orange;
+}
+
+.square3 {
+  background: blue;
+}
+
+@keyframes rotate {
+  /* Rotate back and forth between -45° and 45° */
+  from {
+    transform: rotate(-45deg);
+  }
+  
+  to {
+    transform: rotate(45deg);
+  }
+}
