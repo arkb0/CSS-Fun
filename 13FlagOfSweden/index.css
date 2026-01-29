@@ -1,0 +1,51 @@
+html, body {
+  /* Reset spacing and apply dark background for contrast */
+  margin: 0;
+  padding: 0;
+  background: #222;
+}
+
+:root {
+  /* Variables for flag colours and dimensions */
+  --blue: #0269a6;
+  --yellow: #fecc00;
+  --flag-height: 150px;
+  --flag-width: calc(var(--flag-height) * 8 / 5);
+}
+
+/* Swedish flag: 5:8 aspect ratio */
+.flag-sweden {
+  height: var(--flag-height);
+  width: var(--flag-width);
+  
+  /* Blue background forms the base of the flag */
+  background: var(--blue);
+  
+  display: flex;
+  margin: 2em auto;
+  position: relative;
+}
+
+/* The longer side of each stripe lies edge-to-edge */
+/* The shorter side of each stripe is 1/5 the flag's height */
+.stripe {
+  background: var(--yellow);
+  height: calc(var(--flag-height) * 1 / 5);
+}
+
+.stripe-yellow1 {
+  /* Horizontal stripe across the centre */
+  align-self: center;
+  width: 100%;
+}
+
+.stripe-yellow2 {
+  /* Vertical stripe positioned to form the cross */
+  width: var(--flag-height);
+  position: absolute;
+  transform: rotate(90deg);
+  /* 2/5 parts from the top, 5/16 from the left */
+  top: calc(var(--flag-height) * 2 / 5);
+  /* Use right here because of the rotation above */
+  right: calc(var(--flag-width) * 5 / 16);
+}

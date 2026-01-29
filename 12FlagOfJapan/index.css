@@ -1,0 +1,43 @@
+html, body {
+  /* Reset spacing and apply black background for contrast */
+  margin: 0;
+  padding: 0;
+  background: black;
+}
+
+:root {
+  /* Variables for flag colours and sizing */
+  --white: #ffffff;
+  --red: #bc022c;
+  --flag-height: 200px;
+}
+
+.flag {
+  /* Centre the flag with margin */
+  margin: 2em auto;
+}
+
+/* Japanese flag: 2:3 aspect ratio */
+.flag-japan {
+  height: var(--flag-height);
+  width: calc(var(--flag-height) * 3 / 2);
+  
+  /* White background forms the base of the flag */
+  background: var(--white);
+
+  /* Centre the circle horizontally and vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* DEBUG */
+  /* background-color: blue; */
+}
+
+.circle {
+  /* The Japanese flag circle radius is 3 / 5 its height */
+  height: calc(var(--flag-height) * 3 / 5);
+  width: calc(var(--flag-height) * 3 / 5);
+  background: var(--red);
+  border-radius: 50%;
+}

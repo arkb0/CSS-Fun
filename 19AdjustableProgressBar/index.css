@@ -1,0 +1,65 @@
+html, body {
+  /* Reset default spacing */
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Variables for progress bar widths and colours */
+  --stage-1: 25%;
+  --stage-2: 50%;
+  --stage-3: 75%;
+  --stage-4: 100%;
+  --progbar-bg: lightgrey;
+  --stage-1-bg: red;
+  --stage-2-bg: orangered;
+  --stage-3-bg: greenyellow;
+  --stage-4-bg: green;
+  
+  /* Shared sizing variables */
+  --progbar-height: 40px;
+  --progbar-radius: 20px;
+}
+
+.container {
+  /* Centre the progress bars with margin */
+  width: 80%;
+  margin: 60px auto;
+}
+
+.progress-bar {
+  /* Outer track styling */
+  height: var(--progbar-height);
+  background: var(--progbar-bg);
+  border-radius: var(--progbar-radius);
+}
+
+.prog-status {
+  /* Inner bar styling */
+  height: var(--progbar-height);
+  border-radius: var(--progbar-radius);
+  
+  /* DEBUG */
+  /* background: purple; */
+}
+
+/* Stage-specific widths and colours */
+.stage-1 {
+  width: var(--stage-1);
+  background: var(--stage-1-bg);
+}
+
+.stage-2 {
+  width: var(--stage-2);
+  background: var(--stage-2-bg);
+}
+
+.stage-3 {
+  width: var(--stage-3);
+  background: var(--stage-3-bg);
+}
+
+.stage-4 {
+  width: var(--stage-4);
+  background: var(--stage-4-bg);
+}

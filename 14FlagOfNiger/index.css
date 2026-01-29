@@ -1,0 +1,63 @@
+html, body {
+  /* Reset spacing and apply black background */
+  margin: 0;
+  padding: 0;
+  background: black;
+}
+
+:root {
+  /* Variables for flag colours and sizing */
+  --orange: #e15307;
+  --white: #ffffff;
+  --green: #10af2a;
+  --flag-height: 200px;
+}
+
+/* Nigerian flag: 6:7 aspect ratio */
+/* Stripes have equal area */
+/* The circle is 85% of the stripe height */
+.flag-niger {
+  height: var(--flag-height);
+  width: calc(var(--flag-height) * 7 / 6);
+  margin: 1em auto;
+  
+  /* We want a 1-column grid of 3 equal-sized elements */
+  display: grid;
+  /* We can be explicit here or the circle will cause the white stripe to expand. Or we can use relative/absolute as below. */
+  /* grid-template-rows: repeat(3, 1fr) */
+  
+  /* Debug */
+  /* background: blue; */
+}
+
+.orange {
+  /* Top stripe colour */
+  background: var(--orange);
+}
+
+.white {
+  /* Middle stripe colour and layout */
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* absolute/relative : This, or repeat(3, 1fr) above */
+  position: relative;
+}
+
+.circle {
+  /* Central orange circle */
+  background: var(--orange);
+  height: calc(var(--flag-height) / 3 * .85);
+  width: calc(var(--flag-height) / 3 * .85);
+  border-radius: 50%;
+  
+  /* absolute/relative : This, or repeat(3, 1fr) above */
+  position: absolute;
+}
+
+.green {
+  /* Bottom stripe colour */
+  background: var(--green);
+}

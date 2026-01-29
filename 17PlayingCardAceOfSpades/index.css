@@ -1,0 +1,54 @@
+html, body {
+  /* Reset spacing and apply chosen font */
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
+
+:root {
+  /* Variables for font and card sizing */
+  --font-main: 'Noto Sans', sans-serif;
+  --card-height: 200px;
+}
+
+.container {
+  /* Centre the card horizontally with margin at top */
+  display: flex;
+  justify-content: center;
+  margin-top: 2em;
+}
+
+.card {
+  /* Card dimensions and styling */
+  border: 1px solid #000;
+  height: var(--card-height);
+  /* While the ratio is often cited as 2:3, the 5:7 ratio more accurately reflects the standard dimensions */
+  width: calc(var(--card-height) * 5 / 7);
+  border-radius: 5px;
+  display: grid;
+  padding: .5em;
+}
+
+.centre {
+  /* Large suit symbol centred in the card */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 6em;
+}
+
+.bottom {
+  /* Rotate bottom corner to mirror top */
+  transform: rotate(180deg);
+}
+
+/* Adjust spacing for value and suit in corners */
+.top > div:first-child,
+.bottom > div:first-child {
+  padding-left: 2px;
+}
+
+.top > div:last-child,
+.bottom > div:last-child {
+  padding-left: 3px;
+}

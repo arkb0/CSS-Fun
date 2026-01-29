@@ -1,0 +1,82 @@
+html, body {
+  /* Reset spacing and apply dark theme */
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #c9d1d9;
+  font-family: var(--font-main);
+}
+
+:root {
+  /* Variables for fonts, colours, and button styling */
+  --font-main: 'Noto Sans', sans-serif;
+  --main-bg: #000;
+  --profile-bg: #0d1117;
+  --profile-colour: #c9d1d9;
+  --profile-img-border: #2e343b;
+  --username-font-colour: #8b949e;
+  --username-font-weight: 400;
+  --btn-bg: #21262d;
+  --btn-colour: #c9d1d9;
+  --btn-bg-hover: #30363d;
+  --btn-border: #373b43;
+  --btn-border-hover: #8c949e;
+}
+
+.profile-container {
+  /* Restrict width and centre the profile card */
+  width: 80%;
+  min-width: 250px;
+  max-width: 400px;
+  margin: 1em auto;
+  background: var(--profile-bg);
+}
+
+.profile-content {
+  /* Inner padding for content */
+  padding: 1em 2em;
+}
+
+.profile-content img {
+  /* Do not grow larger than the container! */
+  max-width: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--profile-img-border);
+}
+
+.profile-details {
+  /* Padding around text and button */
+  padding: 1em;
+}
+
+.profile-details h2,
+.profile-details h3 {
+  /* Remove default heading margins */
+  margin: 0;
+}
+
+.profile-details h3 {
+  /* Username styling */
+  font-size: 1em;
+  color: var(--username-font-colour);
+  font-weight: var(--username-font-weight);
+}
+
+.profile-details button {
+  /* Full-width button with dark theme styling */
+  width: 100%;
+  background-color: var(--btn-bg);
+  color: var(--btn-colour);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  padding: .25em 0;
+  
+  /* Buttons inherit the default browser font, unless overridden */
+  font-family: inherit; /* Inherit from the parent instead */
+}
+
+.profile-details button:hover {
+  /* Hover effect for button */
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+}

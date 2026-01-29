@@ -1,0 +1,69 @@
+html, body {
+  /* Reset spacing and apply chosen font */
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
+
+:root {
+  /* Variables for font and card sizing */
+  --font-main: 'Noto Sans', sans-serif;
+  --card-height: 200px;
+}
+
+.container {
+  /* Centres card horizontally with margin at top */
+  display: flex;
+  justify-content: center;
+  margin-top: 2em;
+}
+
+.card {
+  /* Card dimensions and styling */
+  border: 1px solid black;
+  height: var(--card-height);
+  /* Standard playing card ratio approximated as 5:7 */
+  width: calc(var(--card-height) * 5 / 7);
+  border-radius: 5px;
+  
+  /* Grid layout: narrow sides and wide middle */
+  display: grid;
+  grid-template-columns: 10% 80% 10%;
+  
+  /* Red text for hearts */
+  color: red;
+  padding: .25em;
+  font-size: 1.25em;
+}
+
+.middle {
+  /* Grid layout for four heart symbols */
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  text-align: center;
+  font-size: 3em;
+}
+
+.right {
+  /* Rotate right corner to mirror left */
+  transform: rotate(180deg);
+}
+
+/* Adjust spacing for top/bottom values and suits */
+.top > div:first-child,
+.bottom > div:first-child {
+  padding-left: 2px;
+}
+
+.top > div:last-child,
+.bottom > div:last-child {
+  padding-left: 3px;
+}
+
+/* Flip lower two hearts vertically */
+.middle > div:nth-child(3),
+.middle > div:nth-child(4) {
+  transform: scaleY(-1);
+  /* Alternatively: rotate(180deg); */
+}

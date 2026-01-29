@@ -1,0 +1,58 @@
+html, body {
+  /* Reset spacing and apply background colour */
+  margin: 0;
+  padding: 0;
+  background: #ced0e2;
+}
+
+:root {
+  /* Variables for toggle styling */
+  --toggle-switch-bg: #232428;
+  --toggle-border: #232428;
+  --toggle-bg: #fff;
+  --circle-size: 40px;
+  --toggle-width: 100px;
+}
+
+.toggle-wrap {
+  /* Centre the toggle vertically and horizontally */
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.toggle-input {
+  /* Hide the checkbox itself */
+  display: none;
+}
+
+label {
+  /* Outer track of the toggle */
+  width: var(--toggle-width);
+  height: var(--circle-size);
+  border: 3px solid var(--toggle-border);
+  border-radius: 40px;
+  padding: .25em;
+  background: var(--toggle-bg);
+}
+
+.toggle-switch {
+  /* Circle that slides left/right */
+  display: inline-block; /* Styling a span like a div */
+  height: var(--circle-size);
+  width: var(--circle-size);
+  background: var(--toggle-switch-bg);
+  border-radius: 50%;
+  /* Smooth transition when toggled */
+  transition: all .25s ease-in-out;
+}
+
+/* toggle-switch is the circle */
+.toggle-input:checked ~ .toggle-switch {
+  /* Move circle to the right when checked */
+  transform: translateX(calc(var(--toggle-width) - var(--circle-size)));
+  
+  /* DEBUG */
+  /* background: blue; */
+}
